@@ -3,1546 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>wzx11223344 - Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>万值翔 · 项目作品集 | 经济学 × 数据科学</title>
 <style>
-:root {
-  --bg: #0f0f13;
-  --bg2: #1a1a24;
-  --bg3: #252536;
-  --text: #e8e8ed;
-  --text2: #9d9db0;
-  --border: #2a2a3e;
-  --accent: #6366f1;
-  --accent2: #818cf8;
-  --accent-glow: rgba(99,102,241,0.15);
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 2px 12px rgba(0,0,0,0.3);
-  --font: 'Inter', -apple-system, sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-::selection { background: var(--accent); color: #fff; }
+  :root{--accent:#2f6b50;--accent2:#3a5573;--ink:#1f2933;--ink2:#4a5563;--line:#e3e7ea;--bg:#f4f6f7;--card:#ffffff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
 
-/* Animated background */
-.hero-bg {
-  position: fixed; top:0; left:0; width:100%; height:100%;
-  background: radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.08) 0%, transparent 60%),
-              radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.06) 0%, transparent 50%),
-              radial-gradient(ellipse at 50% 80%, rgba(6,182,212,0.04) 0%, transparent 50%);
-  z-index: -1;
-  pointer-events: none;
-}
+  /* 封面 */
+  .cover{background:linear-gradient(135deg,#2f6b50 0%,#2b5f68 55%,#3a5573 100%);color:#fff;padding:60px 40px 50px;position:relative}
+  .cover-in{max-width:900px;margin:0 auto}
+  .cover .kicker{font-size:14px;letter-spacing:3px;opacity:.8;text-transform:uppercase}
+  .cover h1{font-size:40px;font-weight:800;margin:8px 0 6px;letter-spacing:1px}
+  .cover .role{font-size:17px;opacity:.94}
+  .cover .intro{font-size:14px;opacity:.86;margin-top:16px;max-width:620px;line-height:1.9}
+  .cover .meta{margin-top:20px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 22px}
+  .cover .meta a,.cover .meta span{color:#d9f3e8}
+  .cover .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .cover .stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:12px 18px;min-width:120px}
+  .cover .stat b{display:block;font-size:24px;font-weight:800}
+  .cover .stat small{font-size:12px;opacity:.85}
+  .qr{position:absolute;top:34px;right:40px;text-align:center}
+  .qr img{width:108px;height:108px;background:#fff;padding:7px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+  .qr small{display:block;color:#d9f3e8;font-size:11.5px;margin-top:7px}
 
-/* Grid dots */
-.hero-bg::before {
-  content: '';
-  position: absolute; top:0; left:0; width:100%; height:100%;
-  background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
+  .wrap{max-width:900px;margin:0 auto;padding:14px 40px 60px}
 
-/* Nav */
-nav {
-  position: fixed; top:0; width:100%; z-index:100;
-  padding: 16px 0;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  background: rgba(15,15,19,0.7);
-  border-bottom: 1px solid var(--border);
-  transition: all 0.3s;
-}
-.nav-inner {
-  max-width: 1200px; margin: 0 auto; padding: 0 24px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.nav-brand {
-  font-weight: 700; font-size: 18px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  letter-spacing: -0.5px;
-}
-.nav-links { display: flex; gap: 24px; align-items: center; }
-.nav-links a {
-  color: var(--text2); text-decoration: none; font-size: 14px; font-weight: 500;
-  transition: color 0.3s;
-}
-.nav-links a:hover { color: var(--text); }
+  /* 目录 */
+  .toc{background:var(--card);border-radius:12px;padding:18px 24px;margin:26px 0 10px;box-shadow:0 1px 3px rgba(0,0,0,.05);border-left:4px solid var(--accent)}
+  .toc h3{font-size:15px;color:var(--accent);margin-bottom:8px}
+  .toc ol{margin-left:20px;font-size:13.5px;color:var(--ink2);columns:2;column-gap:30px}
+  .toc li{margin:3px 0}
 
-/* Hero */
-.hero {
-  max-width: 1200px; margin: 0 auto; padding: 140px 24px 80px;
-  display: flex; align-items: center; gap: 60px;
-}
-.hero-content { flex: 1; }
-.hero-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2);
-  border-radius: 100px; padding: 6px 16px; font-size: 13px;
-  color: var(--accent2); margin-bottom: 24px;
-}
-.hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
-.hero h1 {
-  font-size: clamp(36px, 5vw, 56px); font-weight: 800; line-height: 1.1;
-  letter-spacing: -1.5px; margin-bottom: 16px;
-}
-.hero h1 .gradient {
-  background: linear-gradient(135deg, var(--accent), #06b6d4, #10b981);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-.hero-sub {
-  font-size: 18px; color: var(--text2); max-width: 520px; margin-bottom: 32px;
-  line-height: 1.7;
-}
-.hero-stats {
-  display: flex; gap: 40px; margin-bottom: 36px;
-}
-.stat-item { text-align: center; }
-.stat-num {
-  font-size: 28px; font-weight: 700; font-family: var(--mono);
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-.stat-label { font-size: 13px; color: var(--text2); margin-top: 2px; }
+  .sec-title{font-size:22px;font-weight:800;margin:38px 0 4px;color:var(--ink);display:flex;align-items:center;gap:10px}
+  .sec-title::before{content:"";width:5px;height:22px;background:var(--accent);border-radius:3px}
+  .sec-sub{font-size:13px;color:var(--ink2);margin-bottom:14px}
 
-.hero-cta {
-  display: flex; gap: 12px; flex-wrap: wrap;
-}
-.hero-cta a {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 12px 24px; border-radius: var(--radius-sm);
-  font-size: 14px; font-weight: 600; text-decoration: none;
-  transition: all 0.3s;
-}
-.btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  color: #fff; box-shadow: 0 4px 20px var(--accent-glow);
-}
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px var(--accent-glow); }
-.btn-secondary {
-  background: var(--bg2); color: var(--text); border: 1px solid var(--border);
-}
-.btn-secondary:hover { background: var(--bg3); transform: translateY(-2px); }
+  /* 项目卡 */
+  .proj{background:var(--card);border-radius:14px;padding:24px 26px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-top:3px solid var(--accent);break-inside:avoid}
+  .proj-hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:12px}
+  .proj-no{font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:2px 9px;margin-right:8px}
+  .proj-name{font-size:19px;font-weight:800}
+  .proj-tag{font-size:12px;color:var(--accent2);background:#eef2f5;border-radius:20px;padding:2px 12px}
+  .proj-link{font-size:12.5px}
+  .proj .oneliner{font-size:14px;color:var(--ink2);font-style:italic;margin-bottom:12px}
+  .block{margin:10px 0}
+  .block .lb{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.5px;margin-bottom:2px;display:flex;align-items:center;gap:6px}
+  .block .lb::before{content:"▍";color:var(--accent)}
+  .block p{font-size:13.5px;color:var(--ink2)}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .stack span{font-size:11.5px;background:#f0f4f2;color:#2f6b50;border:1px solid #d6e5dd;border-radius:5px;padding:2px 8px}
+  .res{font-size:13.5px;color:var(--ink2)}
+  .res li{margin:3px 0 3px 18px}
 
-.hero-avatar {
-  width: 200px; height: 200px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), #06b6d4);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 64px; color: #fff; flex-shrink: 0;
-  box-shadow: 0 0 60px var(--accent-glow);
-  position: relative;
-}
-.hero-avatar svg { width: 80px; height: 80px; }
-.hero-avatar::after {
-  content: ''; position: absolute; inset: -3px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), #06b6d4, #10b981);
-  z-index: -1; opacity: 0.5; animation: rotateGlow 4s linear infinite;
-}
-@keyframes rotateGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  .foot{text-align:center;color:#8a959c;font-size:12.5px;padding:26px;border-top:1px solid var(--line);margin-top:20px}
 
-/* Language bar */
-.lang-bar {
-  display: flex; height: 4px; border-radius: 2px; overflow: hidden;
-  max-width: 1200px; margin: 0 auto; padding: 0 24px;
-}
-.lang-bar-seg { height: 100%; border-radius: 2px; transition: width 0.5s; }
-
-/* Main content */
-main { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
-.section-title {
-  font-size: 28px; font-weight: 700; margin-bottom: 8px;
-  display: flex; align-items: center; gap: 12px;
-}
-.section-sub { color: var(--text2); font-size: 15px; margin-bottom: 40px; }
-
-/* Category sections */
-.category-section { margin-bottom: 48px; }
-.category-header {
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 20px; padding-bottom: 12px;
-  border-bottom: 2px solid var(--cat-color);
-}
-.cat-emoji { font-size: 24px; }
-.category-header h2 { font-size: 20px; font-weight: 600; }
-.cat-count { font-size: 13px; color: var(--text2); font-family: var(--mono); margin-left: auto; }
-
-/* Repo grid */
-.repo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 16px;
-}
-.repo-card {
-  display: block;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  text-decoration: none;
-  color: var(--text);
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-}
-.repo-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; width: 4px; height: 100%;
-  background: var(--card-accent);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.repo-card:hover {
-  background: var(--bg3);
-  border-color: var(--card-accent);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
-}
-.repo-card:hover::before { opacity: 1; }
-.repo-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.repo-icon { color: var(--text2); flex-shrink: 0; }
-.repo-name {
-  font-weight: 600; font-size: 15px; color: var(--text);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.repo-desc {
-  font-size: 13px; color: var(--text2); line-height: 1.6;
-  margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical; overflow: hidden;
-}
-.repo-meta { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text2); margin-bottom: 10px; }
-.lang-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.lang-name { font-size: 12px; color: var(--text2); }
-.star-count, .fork-count { font-size: 12px; color: var(--text2); }
-.topic {
-  display: inline-block; padding: 2px 8px; border-radius: 100px;
-  background: rgba(99,102,241,0.1); color: var(--accent2);
-  font-size: 11px; margin-right: 4px; margin-top: 4px;
-}
-
-/* Footer */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 24px; text-align: center;
-  color: var(--text2); font-size: 14px;
-}
-footer a { color: var(--accent2); text-decoration: none; }
-footer a:hover { text-decoration: underline; }
-
-/* Stars animation */
-@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-
-/* Responsive */
-@media (max-width: 768px) {
-  .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; }
-  .hero-sub { margin: 0 auto 32px; }
-  .hero-stats { justify-content: center; }
-  .hero-cta { justify-content: center; }
-  .nav-links { gap: 12px; }
-  .nav-links a { font-size: 13px; }
-  .repo-grid { grid-template-columns: 1fr; }
-}
+  @media print{
+    body{background:#fff;font-size:12px}
+    .cover{padding:34px 30px 28px}
+    .cover h1{font-size:30px}
+    .wrap{padding:8px 30px 20px}
+    .proj{box-shadow:none;border:1px solid var(--line);break-inside:avoid;page-break-inside:avoid;margin-bottom:12px;padding:16px 18px}
+    .toc{box-shadow:none;border:1px solid var(--line);border-left:4px solid var(--accent)}
+    .sec-title{margin-top:22px}
+    a{color:var(--accent)}
+  }
 </style>
 </head>
 <body>
 
-<div class="hero-bg"></div>
-
-<nav>
-  <div class="nav-inner">
-    <div class="nav-brand">✦ wzx11223344</div>
-    <div class="nav-links">
-      <a href="#projects">Projects</a>
-      <a href="https://github.com/wzx11223344" target="_blank">GitHub</a>
+<div class="cover">
+  <div class="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyCAIAAABnRsZeAAAHmklEQVR4nO3cvW0sNwBG0SfDhWzs2P1X4NjxdjIuwMDAAC9NcuacfH+0Wl1QwAf+XNf1C6DzW/hcALIC9JxWgJisADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgJitATFaA2O8jD/788eevZ/n+/dekZ77/rO5fd95jR8x73T0/jVWf84l/C04rQExWgJisADFZAWKyAsRkBYjJChCTFSAmK8BOK9tVi9UR89aQz9vCznvsvXnPvMp3y/c871vntALEZAWIyQoQkxUgJitATFaAmKwAMVkBYrICnLOyvbdqVzrPyOuuukN3lT3f1Sqfx/0tOK0AMVkBYrICxGQFiMkKEJMVICYrQExWgJisAE9Z2b7Nql3pnreo3lt1h+6Jn9WenFaAmKwAMVkBYrICxGQFiMkKEJMVICYrgKwAe7OyffWu9MQbZ1f9vDa4/51/goCYrAAxWQFisgLEZAWIyQoQkxUgJitATFaAp6xsT9wsrlphrvqsVv1Eq26rdd9wxWkFiMkKEJMVICYrQExWgJisADFZAWKyAsRkBThnZbvnTagnGlmdnvjY591H+3nZ34LTChCTFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQ+7muq37Ol5q3Sb23au36tuXoibcvr+K0AsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgLsdJftqgXnnovVVUbe1bzPauR1V/0Wnnez7ypOK0BMVoCYrAAxWQFisgLEZAWIyQoQkxUgJivATivbE9eBI+95ZEm5ame5as+6apO65+e8p3mfldMKEJMVICYrQExWgJisADFZAWKyAsgKsDenFSD2c13XccvCE2+cPXHN/Lxbgd/2SX4XLZKdVoCYrAAxWQFisgLEZAWIyQoQkxUgJitATFaAnVa2q5aFI6+76pn3fOy9PW+NfZ7P435HTitATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrwFNWtm/bhs67vXXPRfKer3tvz3thPwc+s9MKEJMVICYrQExWgJisADFZAWKyAsRkBYjJChD7/XnL0ZFnXvUTnbg6vXf/nudtQ+/tecPuZ9GOdh6nFSAmK0BMVoCYrAAxWQFisgLEZAWIyQoQkxVgp5XtvVW31b5to/m8Beeez3ziY1d9n51WgJisADFZAWKyAsRkBYjJChCTFSAmK0BMVoBzVrZ77lnnPfOqbei8peyqz2revb/zvpN7bmE/7rIFnsE/QUBMVoCYrAAxWQFisgLICrA3pxUgJivATivbVbvDEat2pfOWoyP2vJ13z8Xq2/5SRjitADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxn+u6fu1nz3tw37Y63fOm23med3fvKk4rQExWgJisADFZAWKyAsRkBYjJChCTFSAmK8BOd9meuB2c97rzlsF7LilXfc7zvld7/ga/i+7BHXnPTitATFaAmKwAMVkBYrICxGQFiMkKEJMVICYrwE4r23ur9o735u1o97zb9cR9557b7pGf97Pl5ngepxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMV4JyV7Twjy8J5u8M9b0K9t2qF+bwl9L3vgbcRj3BaAWKyAsRkBYjJChCTFSAmK0BMVoCYrAAxWQF2WtnOW0POe+y8u07vrVr3ztt37rl1PvGW3OdxWgFisgLEZAWIyQoQkxVAVoC9Oa0AMVkBYrIC7LSyfd7add672vM939tzoTvyzPMeu6fvtM/5ntMKEJMVICYrQExWgJisADFZAWKyAsRkBYjJCnDOXbarbm89cUm55y2qq1bF827JXbUbftv32WkFiMkKEJMVICYrQExWgJisADFZAWKyAsRkBTjnLttVG9wTt7+rjLznPZfBz/sdfRftpEc4rQAxWQFisgLEZAWIyQoQkxUgJitATFaAmKwAsZ/ruurnfKxVy+ARq7awJ97PeuL297vlBtdpBYjJChCTFSAmK0BMVoCYrAAxWQFisgLEZAU45y7bE90vC21Sq0/yxC3svbctdO85rQAxWQFisgLEZAWIyQoQkxUgJitATFaAmKwAO61s763aO85bJa66F3bkXY142zZ0xLx39d3yu3HPaQWIyQoQkxUgJiuArAB7c1oBYrICxGQFiMkKcM7K9nnb0LfdZbvqftZ5u9ITF6ufRT/RyDM7rQAxWQFisgLEZAWIyQoQkxUgJitATFaAmKwAT1nZnmjVjvbEG3ZH7Lk53nNj/dnys3JaAWKyAsRkBYjJChCTFSAmK0BMVoCYrAAxWQFiVrb/0ypx1Y2ze+5o593AOvLznrhI/rrLFngD/wQBMVkBYrICxGQFiMkKEJMVICYrQExWgKesbFetEufZc4V5b94NuyfeODvyzCO+By507zmtADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrACxn+u6jttoznPiRvN5u+F536t5v99Vr/vd8v5dpxUgJitATFaAmKwAMVkBYrICxGQFiMkKEJMVYKeVLcC/Oa0AMVkBYrICxGQFiMkKEJMVICYrQExWgJisADFZAWKyAsRkBYjJChCTFSAmK0BMVoCYrAAxWQFisgL8av0Dq47vMzHLAOMAAAAASUVORK5CYII=" alt="作品集二维码"><small>手机扫码看完整作品集</small></div>
+  <div class="cover-in">
+    <div class="kicker">Project Portfolio · 2026</div>
+    <h1>万值翔 · 项目作品集</h1>
+    <div class="role">华东师范大学 · 经济学 2027 届本科 &nbsp;|&nbsp; 计量分析 · 量化金融 · 数据科学开源</div>
+    <div class="intro">聚焦"从数据到结论"的完整闭环：从问卷调研与计量建模，到量化金融工具、因果推断与政策模拟，均从底层算法自主实现并开源。以下精选 6 个代表项目与 1 项在研学术研究，说明方法路线与技术细节。</div>
+    <div class="meta">
+      <a href="https://github.com/wzx11223344" target="_blank">GitHub / wzx11223344 ↗</a>
+      <a href="https://space.bilibili.com/502800415" target="_blank">B站 / 黎明之剑11 ↗</a>
+      <span>✉ 13388736755@163.com</span>
+      <span>☎ 13388736755</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>80+</b><small>GitHub 开源项目</small></div>
+      <div class="stat"><b>1,352</b><small>调研问卷样本</small></div>
+      <div class="stat"><b>650万+</b><small>B站累计播放</small></div>
+      <div class="stat"><b>前 30%</b><small>专业学业排名</small></div>
     </div>
   </div>
-</nav>
-
-<section class="hero">
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="dot"></span>
-      88 Public Repositories
-    </div>
-    <h1>Full-Stack<br><span class="gradient">Quant & Economics</span><br>Developer</h1>
-    <p class="hero-sub">
-      Building production-grade tools across quantitative finance, econometrics, 
-      AI agent systems, MCP servers, and full-stack applications.
-    </p>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-num">88</div>
-        <div class="stat-label">Projects</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Stars</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">0</div>
-        <div class="stat-label">Forks</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">4</div>
-        <div class="stat-label">Languages</div>
-      </div>
-    </div>
-    <div class="hero-cta">
-      <a href="#projects" class="btn-primary">View Projects →</a>
-      <a href="https://github.com/wzx11223344" target="_blank" class="btn-secondary">GitHub Profile</a>
-    </div>
-  </div>
-  <div class="hero-avatar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-      <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-    </svg>
-  </div>
-</section>
-
-<div class="lang-bar">
-  <div class="lang-bar-seg" style="width:81.8%;background:#3572A5;" title="Python: 72"></div><div class="lang-bar-seg" style="width:3.4%;background:#E34F26;" title="HTML: 3"></div><div class="lang-bar-seg" style="width:1.1%;background:#3D6117;" title="Jupyter Notebook: 1"></div><div class="lang-bar-seg" style="width:1.1%;background:#DA5B0B;" title="TeX: 1"></div>
 </div>
 
-<main id="projects">
-  <h1 class="section-title">📦 All Projects</h1>
-  <p class="section-sub">Organized by domain — 88 open-source repositories, built with Python, HTML, TeX, and more.</p>
-  
-  
-    <section class="category-section">
-      <div class="category-header" style="--cat-color:#f59e0b">
-        <span class="cat-emoji">📊</span>
-        <h2>量化金融</h2>
-        <span class="cat-count">13 projects</span>
-      </div>
-      <div class="repo-grid">
-    <a href="https://github.com/wzx11223344/rl-trader" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">rl-trader</span>
-      </div>
-      <p class="repo-desc">强化学习交易引擎 — DQN/PPO/A2C纯NumPy从零实现+优先经验回放+完整回测</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        <span class="star-count">★ 1</span>
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/agent-trade-sim" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">agent-trade-sim</span>
-      </div>
-      <p class="repo-desc">多智能体交易模拟系统 — 4类Agent/限价订单簿/涌现价格/实时可视化, 非RL玩具</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/backtest-engine" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">backtest-engine</span>
-      </div>
-      <p class="repo-desc">Quantitative finance tool: backtest-engine</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/credit-risk" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">credit-risk</span>
-      </div>
-      <p class="repo-desc">Quantitative finance tool: credit-risk</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/crypto-pair-trader" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">crypto-pair-trader</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/derivatives-pricer" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">derivatives-pricer</span>
-      </div>
-      <p class="repo-desc">Quantitative finance tool: derivatives-pricer</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/factor-mining" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">factor-mining</span>
-      </div>
-      <p class="repo-desc">Quantitative finance tool: factor-mining</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/ml-alpha" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">ml-alpha</span>
-      </div>
-      <p class="repo-desc">Quantitative finance tool: ml-alpha</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/option-pricer" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">option-pricer</span>
-      </div>
-      <p class="repo-desc">多模型期权定价 — BS/二叉树/Heston/Merton+复步长微分自动Greeks+波动率曲面</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/portfolio-optimizer" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">portfolio-optimizer</span>
-      </div>
-      <p class="repo-desc">Quantitative finance tool: portfolio-optimizer</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/quantlab" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">quantlab</span>
-      </div>
-      <p class="repo-desc">量化金融实验室 — 期权定价/Black-Scholes/Greeks/VaR/投资组合优化/GARCH/收益率曲线</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/regime-detector" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">regime-detector</span>
-      </div>
-      <p class="repo-desc">Quantitative finance tool: regime-detector</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/vol-surface" target="_blank" class="repo-card" style="--card-accent:#f59e0b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">vol-surface</span>
-      </div>
-      <p class="repo-desc">Quantitative finance tool: vol-surface</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a></div>
-    </section>
-    <section class="category-section">
-      <div class="category-header" style="--cat-color:#3b82f6">
-        <span class="cat-emoji">📈</span>
-        <h2>经济分析 & 计量经济学</h2>
-        <span class="cat-count">23 projects</span>
-      </div>
-      <div class="repo-grid">
-    <a href="https://github.com/wzx11223344/china-econ-pulse" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">china-econ-pulse</span>
-      </div>
-      <p class="repo-desc">中国经济脉搏可视化报告 — akshare+30+高频指标+Plotly仪表盘, 自包含HTML一键生成</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        <span class="star-count">★ 1</span>
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/econ-dashboard" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">econ-dashboard</span>
-      </div>
-      <p class="repo-desc">交互式经济数据看板 — Streamlit实时可视化, 覆盖中美日德英印6大经济体, 20+宏观指标</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        <span class="star-count">★ 1</span>
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/bond-curve-lab" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">bond-curve-lab</span>
-      </div>
-      <p class="repo-desc">债券收益率曲线分析实验室 — Nelson-Siegel-Svensson拟合/期限溢价/3D曲面/曲线动画</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/causal-inference-ml" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">causal-inference-ml</span>
-      </div>
-      <p class="repo-desc">前沿因果推断与机器学习融合引擎 — Double/Debiased ML + Causal Forest + S/T/X-Learners + Neyman Orthogonal Scores</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/causalinference" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">causalinference</span>
-      </div>
-      <p class="repo-desc">CausalInference — 前沿因果推断与机器学习融合引擎，Double/Debiased ML + Causal Forest + Meta-Learners</p>
-      <div class="repo-meta">
-        
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/city-compare" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">city-compare</span>
-      </div>
-      <p class="repo-desc">中国城市经济竞争力对标系统 — 50城市/8维度/雷达图/K-means聚类, Streamlit交互</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/dsgepy" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">dsgepy</span>
-      </div>
-      <p class="repo-desc">动态随机一般均衡建模 — RBC/New Keynesian/对数线性化/Blanchard-Kahn/脉冲响应</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/econ-calendar" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">econ-calendar</span>
-      </div>
-      <p class="repo-desc">全球经济日历 — 83个预设事件+4大经济体+影响分析+HTML仪表板</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/econ-ml-toolkit" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">econ-ml-toolkit</span>
-      </div>
-      <p class="repo-desc">Machine Learning for Econometrics: Double/Debiased ML, Causal Forest, Post-Double Selection LASSO - </p>
-      <div class="repo-meta">
-        
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/econlab" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">econlab</span>
-      </div>
-      <p class="repo-desc">EconomicsLab — 交互式经济学计算实验室，内置数据集、Jupyter教程、Web仪表盘</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#DA5B0B"></span><span class="lang-name">Jupyter Notebook</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/econnet" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">econnet</span>
-      </div>
-      <p class="repo-desc">深度学习经济时序预测 — LSTM/TCN/Transformer/N-BEATS 纯NumPy实现</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/econpaperkit" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">econpaperkit</span>
-      </div>
-      <p class="repo-desc">经济学论文 LaTeX 模板 — 中英文双语，含三线表、计量公式宏包、GitHub Actions 自动编译</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3D6117"></span><span class="lang-name">TeX</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/express-consumption" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">express-consumption</span>
-      </div>
-      <p class="repo-desc">快递网点客流量与附带消费经济效应研究 — 1352份问卷+Logistic回归+条件Logit+可复现代码</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/fund-analysis" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">fund-analysis</span>
-      </div>
-      <p class="repo-desc">公募基金智能分析工具 — akshare实时数据/10+风控指标/Sharpe/MaxDD/Markowitz组合优化/一键报告</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/gametheory" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">gametheory</span>
-      </div>
-      <p class="repo-desc">博弈论与机制设计 — 纳什均衡/Lemke-Howson/拍卖理论/Gale-Shapley匹配/演化博弈</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/laborecon" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">laborecon</span>
-      </div>
-      <p class="repo-desc">劳动经济学工具包 — Mincer方程/Heckman选择/Oaxaca-Blinder分解/DMP搜索匹配/分位数分解</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/macrodatahub" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">macrodatahub</span>
-      </div>
-      <p class="repo-desc">全球宏观经济数据自动化获取、清洗与可视化工具 — World Bank, FRED, China Stats</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/microeconometrics-pro" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">microeconometrics-pro</span>
-      </div>
-      <p class="repo-desc">Advanced Microeconometrics: Heckman selection, Cox PH duration, Poisson/NB count data, Arellano-Bond</p>
-      <div class="repo-meta">
-        
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/networkecon" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">networkecon</span>
-      </div>
-      <p class="repo-desc">网络经济学 — 图生成/中心度PageRank/SIR扩散/同伴效应/社区检测Louvain</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/pyconometrics" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">pyconometrics</span>
-      </div>
-      <p class="repo-desc">从零实现的计量经济学 Python 库 — OLS, IV/2SLS, DID, RDD, Panel FE/RE, Logit/Probit</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/spatialecon" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">spatialecon</span>
-      </div>
-      <p class="repo-desc">空间计量经济学工具包 — Moran's I/SAR/SEM/SDM/SAC + 浓缩MLE</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/textecon" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">textecon</span>
-      </div>
-      <p class="repo-desc">经济文本NLP分析 — 美联储FOMC情绪+LDA主题建模+词嵌入</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/time-series-econ" target="_blank" class="repo-card" style="--card-accent:#3b82f6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">time-series-econ</span>
-      </div>
-      <p class="repo-desc">Advanced Time Series for Economics: ADF/KPSS/PP unit roots, Johansen cointegration, VAR/VECM with IR</p>
-      <div class="repo-meta">
-        
-        
-        
-      </div>
-      
-    </a></div>
-    </section>
-    <section class="category-section">
-      <div class="category-header" style="--cat-color:#8b5cf6">
-        <span class="cat-emoji">🔌</span>
-        <h2>MCP Server</h2>
-        <span class="cat-count">9 projects</span>
-      </div>
-      <div class="repo-grid">
-    <a href="https://github.com/wzx11223344/mcp-code-reviewer" target="_blank" class="repo-card" style="--card-accent:#8b5cf6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">mcp-code-reviewer</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/mcp-data-viz" target="_blank" class="repo-card" style="--card-accent:#8b5cf6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">mcp-data-viz</span>
-      </div>
-      <p class="repo-desc">MCP Server: mcp-data-viz</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/mcp-db-assistant" target="_blank" class="repo-card" style="--card-accent:#8b5cf6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">mcp-db-assistant</span>
-      </div>
-      <p class="repo-desc">MCP Server: mcp-db-assistant</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/mcp-doc-analyzer" target="_blank" class="repo-card" style="--card-accent:#8b5cf6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">mcp-doc-analyzer</span>
-      </div>
-      <p class="repo-desc">MCP Server: mcp-doc-analyzer</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/mcp-financial-data" target="_blank" class="repo-card" style="--card-accent:#8b5cf6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">mcp-financial-data</span>
-      </div>
-      <p class="repo-desc">MCP Server: mcp-financial-data</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/mcp-ml-toolkit" target="_blank" class="repo-card" style="--card-accent:#8b5cf6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">mcp-ml-toolkit</span>
-      </div>
-      <p class="repo-desc">MCP Server: mcp-ml-toolkit</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/mcp-quant-engine" target="_blank" class="repo-card" style="--card-accent:#8b5cf6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">mcp-quant-engine</span>
-      </div>
-      <p class="repo-desc">MCP Server: mcp-quant-engine</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/mcp-stats-engine" target="_blank" class="repo-card" style="--card-accent:#8b5cf6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">mcp-stats-engine</span>
-      </div>
-      <p class="repo-desc">MCP Server: mcp-stats-engine</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/mcp-web-scraper" target="_blank" class="repo-card" style="--card-accent:#8b5cf6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">mcp-web-scraper</span>
-      </div>
-      <p class="repo-desc">MCP Server: mcp-web-scraper</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a></div>
-    </section>
-    <section class="category-section">
-      <div class="category-header" style="--cat-color:#06b6d4">
-        <span class="cat-emoji">🤖</span>
-        <h2>Agent Skill</h2>
-        <span class="cat-count">5 projects</span>
-      </div>
-      <div class="repo-grid">
-    <a href="https://github.com/wzx11223344/agent-framework" target="_blank" class="repo-card" style="--card-accent:#06b6d4">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">agent-framework</span>
-      </div>
-      <p class="repo-desc">Skill: agent-framework</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/skill-data-pipeline" target="_blank" class="repo-card" style="--card-accent:#06b6d4">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">skill-data-pipeline</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/skill-fin-report" target="_blank" class="repo-card" style="--card-accent:#06b6d4">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">skill-fin-report</span>
-      </div>
-      <p class="repo-desc">Agent Skill: 金融报告生成 — 自动撰写个股分析/行业研报/市场周报, 专业券商模板</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#E34F26"></span><span class="lang-name">HTML</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/skill-macro-monitor" target="_blank" class="repo-card" style="--card-accent:#06b6d4">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">skill-macro-monitor</span>
-      </div>
-      <p class="repo-desc">Agent Skill: 宏观经济监测 — 自动抓取中国宏观核心指标, 生成结构化日报/周报/月报</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/skill-quant-research" target="_blank" class="repo-card" style="--card-accent:#06b6d4">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">skill-quant-research</span>
-      </div>
-      <p class="repo-desc">Agent Skill: 量化投研助手 — 因子分析+策略回测+组合优化, 全流程量化研究</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a></div>
-    </section>
-    <section class="category-section">
-      <div class="category-header" style="--cat-color:#10b981">
-        <span class="cat-emoji">🛠️</span>
-        <h2>实战应用</h2>
-        <span class="cat-count">13 projects</span>
-      </div>
-      <div class="repo-grid">
-    <a href="https://github.com/wzx11223344/ai-text-analyzer" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">ai-text-analyzer</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/api-gateway-boilerplate" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">api-gateway-boilerplate</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/bid-proposal" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">bid-proposal</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/event-planner" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">event-planner</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/expense-tracker" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">expense-tracker</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/interview-coach" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">interview-coach</span>
-      </div>
-      <p class="repo-desc">AI模拟面试官 — 52道题库+5维评分+雷达图报告+行为/技术/情景面试</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/marketing-planner" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">marketing-planner</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/paper-helper" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">paper-helper</span>
-      </div>
-      <p class="repo-desc">AI论文助手 — 大纲生成+文献综述框架+GB7714格式+写作质量检查</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/report-gen" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">report-gen</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/risk-radar" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">risk-radar</span>
-      </div>
-      <p class="repo-desc">企业风险雷达 — 六维风险评分+舆情监控+红黄绿交通灯+HTML看板</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/seo-optimizer" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">seo-optimizer</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/showcase-gen" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">showcase-gen</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/ticket-system" target="_blank" class="repo-card" style="--card-accent:#10b981">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">ticket-system</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a></div>
-    </section>
-    <section class="category-section">
-      <div class="category-header" style="--cat-color:#ec4899">
-        <span class="cat-emoji">🎨</span>
-        <h2>作品集 & 展示</h2>
-        <span class="cat-count">2 projects</span>
-      </div>
-      <div class="repo-grid">
-    <a href="https://github.com/wzx11223344/portfolio-site" target="_blank" class="repo-card" style="--card-accent:#ec4899">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">portfolio-site</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#E34F26"></span><span class="lang-name">HTML</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/ui-portfolio" target="_blank" class="repo-card" style="--card-accent:#ec4899">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">ui-portfolio</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#E34F26"></span><span class="lang-name">HTML</span>
-        
-        
-      </div>
-      
-    </a></div>
-    </section>
-    <section class="category-section">
-      <div class="category-header" style="--cat-color:#ef4444">
-        <span class="cat-emoji">⚖️</span>
-        <h2>政策分析 & 博弈</h2>
-        <span class="cat-count">7 projects</span>
-      </div>
-      <div class="repo-grid">
-    <a href="https://github.com/wzx11223344/audit-agent" target="_blank" class="repo-card" style="--card-accent:#ef4444">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">audit-agent</span>
-      </div>
-      <p class="repo-desc">结构化文档审计引擎 — 6阶段固定方法论: 一致性/声明提取/假设/利益方/方法论/偏见检测, 量化评分, HTML报告</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/bayesmetrics" target="_blank" class="repo-card" style="--card-accent:#ef4444">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">bayesmetrics</span>
-      </div>
-      <p class="repo-desc">从零实现的贝叶斯计量经济学引擎 — NUTS/HMC/Gibbs/MH MCMC采样器 + 贝叶斯线性回归/Logit/VAR + 收敛诊断</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/counterfact-agent" target="_blank" class="repo-card" style="--card-accent:#ef4444">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">counterfact-agent</span>
-      </div>
-      <p class="repo-desc">政策反事实推理引擎 — 合成控制法(Synthetic Control)+LLM叙事, 定量+定性双通道, 证据分级A/B/C/D</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/debate-judge" target="_blank" class="repo-card" style="--card-accent:#ef4444">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">debate-judge</span>
-      </div>
-      <p class="repo-desc">结构化政策辩论系统 — 8种经济学流派人格/6维评分/3种辩论格式/谬误检测, 非简单AI对骂</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/financial-statement-analyzer" target="_blank" class="repo-card" style="--card-accent:#ef4444">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">financial-statement-analyzer</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/knowledge-base-builder" target="_blank" class="repo-card" style="--card-accent:#ef4444">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">knowledge-base-builder</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/policysim" target="_blank" class="repo-card" style="--card-accent:#ef4444">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">policysim</span>
-      </div>
-      <p class="repo-desc">政策模拟与反事实分析引擎 — ABM+DID+Synthetic Control 从底层构建</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a></div>
-    </section>
-    <section class="category-section">
-      <div class="category-header" style="--cat-color:#14b8a6">
-        <span class="cat-emoji">🎓</span>
-        <h2>学术研究</h2>
-        <span class="cat-count">1 projects</span>
-      </div>
-      <div class="repo-grid">
-    <a href="https://github.com/wzx11223344/graduate-job-portal" target="_blank" class="repo-card" style="--card-accent:#14b8a6">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">graduate-job-portal</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        
-        
-        
-      </div>
-      
-    </a></div>
-    </section>
-    <section class="category-section">
-      <div class="category-header" style="--cat-color:#64748b">
-        <span class="cat-emoji">🧩</span>
-        <h2>基础工具</h2>
-        <span class="cat-count">14 projects</span>
-      </div>
-      <div class="repo-grid">
-    <a href="https://github.com/wzx11223344/business-analytics" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">business-analytics</span>
-      </div>
-      <p class="repo-desc">Skill: business-analytics</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/code-toolkit" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">code-toolkit</span>
-      </div>
-      <p class="repo-desc">Skill: code-toolkit</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/compliance-checker" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">compliance-checker</span>
-      </div>
-      <p class="repo-desc">Skill: compliance-checker</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/content-studio" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">content-studio</span>
-      </div>
-      <p class="repo-desc">Skill: content-studio</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/data-cleaner" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">data-cleaner</span>
-      </div>
-      <p class="repo-desc">Skill: data-cleaner</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/knowledge-organizer" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">knowledge-organizer</span>
-      </div>
-      <p class="repo-desc">Skill: knowledge-organizer</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/lifestyle-planner" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">lifestyle-planner</span>
-      </div>
-      <p class="repo-desc">Skill: lifestyle-planner</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/media-processor" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">media-processor</span>
-      </div>
-      <p class="repo-desc">Skill: media-processor</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/office-helper" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">office-helper</span>
-      </div>
-      <p class="repo-desc">Skill: office-helper</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/one-person-company" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">one-person-company</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/reference-verification" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">reference-verification</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/resume-customizer" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">resume-customizer</span>
-      </div>
-      <p class="repo-desc">No description</p>
-      <div class="repo-meta">
-        
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/security-auditor" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">security-auditor</span>
-      </div>
-      <p class="repo-desc">Skill: security-auditor</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a>
-    <a href="https://github.com/wzx11223344/study-companion" target="_blank" class="repo-card" style="--card-accent:#64748b">
-      <div class="repo-header">
-        <svg class="repo-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
-        <span class="repo-name">study-companion</span>
-      </div>
-      <p class="repo-desc">Skill: study-companion</p>
-      <div class="repo-meta">
-        <span class="lang-dot" style="background:#3572A5"></span><span class="lang-name">Python</span>
-        
-        
-      </div>
-      
-    </a></div>
-    </section>
-</main>
+<div class="wrap">
 
-<footer>
-  <p>© 2026 <a href="https://github.com/wzx11223344" target="_blank">wzx11223344</a> · Built with ❤️</p>
-</footer>
+  <div class="toc">
+    <h3>目录</h3>
+    <ol>
+      <li>express-consumption — 居民消费问卷计量研究</li>
+      <li>quantlab — 量化金融工具库</li>
+      <li>causal-inference-ml — 因果推断机器学习</li>
+      <li>policysim — 政策模拟与反事实分析</li>
+      <li>china-econ-pulse — 宏观经济高频监测</li>
+      <li>pyconometrics — 计量经济学工具箱</li>
+      <li>在研学术：AI 对我国城市就业的影响</li>
+    </ol>
+  </div>
 
-<script>
-document.querySelectorAll('.repo-card').forEach(card => {
-  card.addEventListener('mouseenter', () => {
-    card.style.borderColor = card.style.getPropertyValue('--card-accent').trim() || '#6366f1';
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.borderColor = '';
-  });
-});
+  <div class="sec-title">精选项目</div>
+  <div class="sec-sub">每个项目均自主实现核心算法并开源，链接指向真实 GitHub 仓库。</div>
 
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
-  });
-});
-</script>
+  <!-- 1 -->
+  <div class="proj">
+    <div class="proj-hd">
+      <div><span class="proj-no">01</span><span class="proj-name">express-consumption</span></div>
+      <span class="proj-tag">调研 · 计量</span>
+    </div>
+    <div class="oneliner">基于 1,352 份实地问卷的居民消费影响因素研究，附完整可复现代码。</div>
+    <div class="block"><div class="lb">背景</div><p>为探究居民对某类消费的选择行为，独立设计问卷、组织回收并清洗 1,352 份有效样本，构建可复现的实证研究流程。</p></div>
+    <div class="block"><div class="lb">方法</div><p>采用二元 Logistic 回归识别核心影响因素，并进一步用条件 Logit（Conditional Logit）建模离散选择行为；含描述性统计、多重共线性检验、稳健标准误与边际效应分析。</p></div>
+    <div class="block"><div class="lb">技术栈</div><div class="stack"><span>Python</span><span>pandas</span><span>statsmodels</span><span>Logistic 回归</span><span>条件 Logit</span><span>问卷设计</span></div></div>
+    <div class="block"><div class="lb">成果与亮点</div><ul class="res"><li>完整公开数据处理到回归结论的可复现代码，是作品集的"代表作钩子"。</li><li>体现从问卷设计、样本清洗到计量建模的全链条实证能力。</li></ul></div>
+    <div class="block"><div class="lb">链接</div><p><a href="https://github.com/wzx11223344/express-consumption" target="_blank">github.com/wzx11223344/express-consumption ↗</a></p></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="proj">
+    <div class="proj-hd">
+      <div><span class="proj-no">02</span><span class="proj-name">quantlab</span></div>
+      <span class="proj-tag">量化金融</span>
+    </div>
+    <div class="oneliner">从零实现的量化金融工具库，覆盖定价、风险与组合优化。</div>
+    <div class="block"><div class="lb">背景</div><p>系统梳理金融工程核心模块，把课堂公式转化为可运行、可验证的代码库，服务于量化研究与自我训练。</p></div>
+    <div class="block"><div class="lb">方法</div><p>实现 Black-Scholes 期权定价与 Greeks 计算、蒙特卡洛模拟、VaR 风险度量、Markowitz 投资组合优化、GARCH 波动率建模与收益率曲线构建，各模块附推导注释与单元验证。</p></div>
+    <div class="block"><div class="lb">技术栈</div><div class="stack"><span>Python</span><span>NumPy</span><span>SciPy</span><span>Black-Scholes</span><span>Greeks</span><span>VaR</span><span>GARCH</span><span>组合优化</span></div></div>
+    <div class="block"><div class="lb">成果与亮点</div><ul class="res"><li>覆盖"定价—风险—组合"完整量化链条，可作为证券/投行/资管方向的能力证明。</li><li>每个模块从数学原理到代码自洽，不依赖黑箱库。</li></ul></div>
+    <div class="block"><div class="lb">链接</div><p><a href="https://github.com/wzx11223344/quantlab" target="_blank">github.com/wzx11223344/quantlab ↗</a></p></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="proj">
+    <div class="proj-hd">
+      <div><span class="proj-no">03</span><span class="proj-name">causal-inference-ml</span></div>
+      <span class="proj-tag">因果推断</span>
+    </div>
+    <div class="oneliner">融合机器学习的现代因果推断方法实现。</div>
+    <div class="block"><div class="lb">背景</div><p>传统计量在高维、非线性场景下识别处理效应受限，本项目引入 ML 方法提升因果效应估计的稳健性。</p></div>
+    <div class="block"><div class="lb">方法</div><p>实现 Double/Debiased Machine Learning（DML）、Causal Forest（因果森林），以及 S-Learner / T-Learner / X-Learner 元学习器，用于异质性处理效应（HTE/CATE）估计。</p></div>
+    <div class="block"><div class="lb">技术栈</div><div class="stack"><span>Python</span><span>scikit-learn</span><span>Double ML</span><span>Causal Forest</span><span>Meta-Learners</span><span>HTE/CATE</span></div></div>
+    <div class="block"><div class="lb">成果与亮点</div><ul class="res"><li>把前沿因果 ML 方法工程化，支撑政策评估与异质性分析。</li><li>与学年论文"AI 对城市就业影响"的识别策略一脉相承。</li></ul></div>
+    <div class="block"><div class="lb">链接</div><p><a href="https://github.com/wzx11223344/causal-inference-ml" target="_blank">github.com/wzx11223344/causal-inference-ml ↗</a></p></div>
+  </div>
+
+  <!-- 4 -->
+  <div class="proj">
+    <div class="proj-hd">
+      <div><span class="proj-no">04</span><span class="proj-name">policysim</span></div>
+      <span class="proj-tag">政策模拟</span>
+    </div>
+    <div class="oneliner">政策效应模拟与反事实分析框架。</div>
+    <div class="block"><div class="lb">背景</div><p>面向政策研究场景，构建一个可复用的"政策—效应"评估框架，量化干预的因果影响。</p></div>
+    <div class="block"><div class="lb">方法</div><p>从底层实现基于智能体的建模（ABM）、双重差分（DID）与合成控制法（Synthetic Control），支持反事实情景构造与政策冲击的效应识别。</p></div>
+    <div class="block"><div class="lb">技术栈</div><div class="stack"><span>Python</span><span>ABM</span><span>DID</span><span>Synthetic Control</span><span>反事实分析</span></div></div>
+    <div class="block"><div class="lb">成果与亮点</div><ul class="res"><li>对接政府/国企产业政策评估需求，方法论与经信委实习经历呼应。</li><li>配套 counterfact-agent 引入证据分级（A/B/C/D），提升结论可信度。</li></ul></div>
+    <div class="block"><div class="lb">链接</div><p><a href="https://github.com/wzx11223344/policysim" target="_blank">github.com/wzx11223344/policysim ↗</a></p></div>
+  </div>
+
+  <!-- 5 -->
+  <div class="proj">
+    <div class="proj-hd">
+      <div><span class="proj-no">05</span><span class="proj-name">china-econ-pulse</span></div>
+      <span class="proj-tag">宏观 · 可视化</span>
+    </div>
+    <div class="oneliner">中国宏观经济高频指标自动监测与可视化仪表盘。</div>
+    <div class="block"><div class="lb">背景</div><p>宏观数据分散在多源、更新频繁，手动跟踪低效，故构建自动化采集与可视化的监测工具。</p></div>
+    <div class="block"><div class="lb">方法</div><p>基于 akshare 自动获取 30+ 高频经济指标，完成清洗与对齐后，用 Plotly 构建交互式仪表盘，支持趋势、同比/环比与多指标联动。</p></div>
+    <div class="block"><div class="lb">技术栈</div><div class="stack"><span>Python</span><span>akshare</span><span>pandas</span><span>Plotly</span><span>数据管道</span><span>可视化</span></div></div>
+    <div class="block"><div class="lb">成果与亮点</div><ul class="res"><li>端到端"采集—清洗—可视化"数据产品，展示工程化与业务落地能力。</li><li>同类项目 econ-dashboard 用 Streamlit 覆盖 6 大经济体 20+ 指标。</li></ul></div>
+    <div class="block"><div class="lb">链接</div><p><a href="https://github.com/wzx11223344/china-econ-pulse" target="_blank">github.com/wzx11223344/china-econ-pulse ↗</a></p></div>
+  </div>
+
+  <!-- 6 -->
+  <div class="proj">
+    <div class="proj-hd">
+      <div><span class="proj-no">06</span><span class="proj-name">pyconometrics</span></div>
+      <span class="proj-tag">计量工具箱</span>
+    </div>
+    <div class="oneliner">从零实现的计量经济学方法工具箱。</div>
+    <div class="block"><div class="lb">背景</div><p>为夯实计量基础、避免"调包不懂原理"，将主流计量模型逐一手写实现。</p></div>
+    <div class="block"><div class="lb">方法</div><p>实现 OLS、IV/2SLS、DID、RDD（断点回归）、面板固定/随机效应（FE/RE）、Logit/Probit 等模型，含参数估计、假设检验与稳健标准误。</p></div>
+    <div class="block"><div class="lb">技术栈</div><div class="stack"><span>Python</span><span>NumPy</span><span>OLS/IV</span><span>DID/RDD</span><span>Panel FE/RE</span><span>Logit/Probit</span></div></div>
+    <div class="block"><div class="lb">成果与亮点</div><ul class="res"><li>覆盖本科到研究入门的核心计量方法，是"懂原理"的直接证明。</li><li>与 bayesmetrics（贝叶斯计量）、spatialecon（空间计量）构成完整方法矩阵。</li></ul></div>
+    <div class="block"><div class="lb">链接</div><p><a href="https://github.com/wzx11223344/pyconometrics" target="_blank">github.com/wzx11223344/pyconometrics ↗</a></p></div>
+  </div>
+
+  <div class="sec-title">在研学术研究</div>
+  <div class="sec-sub">学年论文，进行中（预计 2026-08 开题）。</div>
+
+  <div class="proj">
+    <div class="proj-hd">
+      <div><span class="proj-no">07</span><span class="proj-name">AI 对我国各城市就业的影响</span></div>
+      <span class="proj-tag">实证研究 · 在研</span>
+    </div>
+    <div class="oneliner">用城市面板数据识别人工智能/机器人渗透对区域就业的因果效应。</div>
+    <div class="block"><div class="lb">研究设计</div><p>以城市/省份面板数据为基础，用 IFR 世界机器人统计构建机器人渗透率作为核心解释变量，采用 Bartik 结构法（shift-share）构造工具变量以缓解内生性，并用双向固定效应面板模型估计就业效应。</p></div>
+    <div class="block"><div class="lb">数据来源</div><p>中国城市统计年鉴、IFR 世界机器人统计、CNRDS、天眼查/企查查等。</p></div>
+    <div class="block"><div class="lb">技术栈</div><div class="stack"><span>面板数据</span><span>Bartik IV</span><span>双向固定效应</span><span>工具变量</span><span>Python/Stata</span></div></div>
+    <div class="block"><div class="lb">进度</div><p>方法与数据框架已确定，参考文献 52 篇；按 8/31 开题 → 11/30 初稿 → 12/20 定稿推进。</p></div>
+  </div>
+
+  <div class="foot">
+    万值翔 · 项目作品集 · 2026 &nbsp;|&nbsp; 全部项目链接指向真实 GitHub 仓库 &nbsp;|&nbsp; github.com/wzx11223344
+  </div>
+
+</div>
 </body>
 </html>
